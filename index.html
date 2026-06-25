@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Misinformation DNA Tester</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <main class="container">
+        <header class="hero">
+            <h1>Misinformation DNA Tester</h1>
+            <p>Analyze claims, detect authenticity, and trace how misinformation spreads.</p>
+        </header>
+
+        <section class="panel input-panel">
+            <label for="userInput">Paste text, headline, message, or URL</label>
+            <textarea id="userInput" placeholder="Example: https://example.com/story or 'Breaking: ...'" rows="6"></textarea>
+            <button id="analyzeBtn" class="analyze-btn">Analyze</button>
+        </section>
+
+        <section id="loadingPanel" class="panel loading-panel hidden">
+            <div class="spinner"></div>
+            <p>Running forensic analysis and origin tracing...</p>
+        </section>
+
+        <section id="errorPanel" class="panel error-panel hidden"></section>
+
+        <section id="resultsPanel" class="panel results-panel hidden">
+            <div class="result-header">
+                <h2>Analysis Result</h2>
+                <span id="verdictBadge" class="verdict-badge">Unverified</span>
+            </div>
+
+            <div class="confidence-block">
+                <div class="confidence-top">
+                    <span>Confidence Score</span>
+                    <strong id="confidenceValue">0%</strong>
+                </div>
+                <div class="confidence-track">
+                    <div id="confidenceBar" class="confidence-bar"></div>
+                </div>
+            </div>
+
+            <div class="result-grid">
+                <article class="card">
+                    <h3>Why it was flagged</h3>
+                    <ul id="reasonList"></ul>
+                </article>
+
+                <article class="card">
+                    <h3>Origin Trace</h3>
+                    <p><strong>First known source:</strong> <span id="firstSource">-</span></p>
+                    <p><strong>First seen date:</strong> <span id="firstDate">-</span></p>
+                    <h4>Spread Path</h4>
+                    <ul id="spreadPathList"></ul>
+                    <h4>Timeline</h4>
+                    <ul id="timelineList"></ul>
+                </article>
+
+                <article class="card fact-card">
+                    <h3>Trusted Fact-Check Links</h3>
+                    <ul id="factCheckList"></ul>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
